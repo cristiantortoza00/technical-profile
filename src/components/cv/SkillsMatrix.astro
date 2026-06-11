@@ -1,0 +1,14 @@
+---
+import { skillGroups } from "@data/skills";
+import TechBadge from "@components/ui/TechBadge.astro";
+---
+<div class="skill-grid">
+  {skillGroups.map((group) => (
+    <article class="skill-card">
+      <h3>{group.name}</h3>
+      <div class="skill-items">
+        {group.items.map((item) => <TechBadge label={item} />)}
+      </div>
+    </article>
+  ))}
+</div>

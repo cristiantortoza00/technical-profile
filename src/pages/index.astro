@@ -1,0 +1,179 @@
+---
+import CVLayout from "@layouts/CVLayout.astro";
+import SectionHeading from "@components/cv/SectionHeading.astro";
+import ProjectCard from "@components/cv/ProjectCard.astro";
+import ExperienceCard from "@components/cv/ExperienceCard.astro";
+import SkillsMatrix from "@components/cv/SkillsMatrix.astro";
+import AISummary from "@components/cv/AISummary.astro";
+import { profile, profileNotes } from "@data/profile";
+import { projects } from "@data/projects";
+
+const mainProjects = projects.filter((project) => project.group === "principal" || project.group === "enterprise");
+const selectedProjects = projects.filter((project) => project.group === "selected");
+
+const bulletsBySlug: Record<string, string[]> = {
+  "mundifigus": [
+    "Diseñé la arquitectura general del producto y construí todo el backend con NestJS, MongoDB, autenticación, documentación Swagger, seguridad y módulos de dominio.",
+    "Puse la idea en marcha, elegí el stack, marqué dirección UX/UI y desarrollé piezas clave del frontend, incluyendo animación dinámica con Three.js.",
+    "Implementé chat en tiempo real, álbum virtual, logros, perfil de usuario, ranking, marketplace, Mercado Pago, geolocalización y una sección informativa World Cup 2026 con aproximadamente 48 páginas.",
+    "Trabajé SEO técnico, instrumentación con Umami y una arquitectura preparada para producto público mobile-first."
+  ],
+  "little-memories": [
+    "Desarrollé un e-commerce completo desde cero con frontend, backend, panel administrativo, checkout, Mercado Pago, Cloudinary y sistema de órdenes real-time.",
+    "Modelé productos avanzados con múltiples imágenes, colores, tamaños, precios por tamaño y variantes internas por producto.",
+    "Implementé páginas digitales personalizadas conectadas a llaveros NFC para regalos, invitaciones y experiencias premium.",
+    "El proyecto está en producción y en etapa de carga de catálogo/productos por parte del negocio."
+  ],
+  "nestienda-flufy": [
+    "Participé en la construcción de una plataforma SaaS multiempresa para tiendas, restaurantes, bares, pizzerías, negocios de ropa, fotografía, productos digitales y otros rubros.",
+    "Realicé gran parte del backend, conexiones real-time con sockets, panel de productos/categorías, editor de temas, soporte, notificaciones, redes sociales y Cloudinary/MailerSend.",
+    "Creé usuarios con roles y permisos, sistema de locales, QR por tienda, personalización visual, tipos de compra, horarios y Order Management System con estados operativos.",
+    "Participé ampliamente en Repository Pattern, Dependency Injection, Clean Architecture y manejo de estado con Context."
+  ],
+  "jedify": [
+    "Desarrollé la interfaz administrativa en React/TypeScript para una plataforma corporativa interna usada por Motorola y Newsan.",
+    "Construí tablas administrativas, CRUDs, dashboards, proceso de aprobación con roles/permisos, carga y descarga de evidencia por SKU.",
+    "Implementé exportación de evidencias y métricas a Excel para seguimiento operativo.",
+    "Esta experiencia aporta evidencia de trabajo en contexto enterprise, flujos internos, control de datos y coordinación de funcionalidades corporativas."
+  ]
+};
+---
+<CVLayout>
+  <main>
+    <header class="hero">
+      <div class="container hero-grid">
+        <div>
+          <p class="kicker">{profile.availability}</p>
+          <h1 class="hero-title">Cristian<br />Tortoza<strong>{profile.title} · web · mobile · saas · e-commerce</strong></h1>
+          <p class="lead">{profile.summary}</p>
+          <p class="lead" style="font-size: 18px; max-width: 900px;">{profile.positioning}</p>
+          <div class="hero-actions">
+            <a class="button primary" href="#proyectos" data-umami-event="hero_cases_click" onclick="window.cvTrackEvent && window.cvTrackEvent('hero_cases_click')">Ver casos técnicos</a>
+            <a class="button" href="#ai" data-umami-event="hero_ai_summary_click" onclick="window.cvTrackEvent && window.cvTrackEvent('hero_ai_summary_click')">AI / ATS Summary</a>
+            <a class="button" href={profile.portfolioUrl} target="_blank" rel="noreferrer" data-umami-event="hero_portfolio_click" onclick="window.cvTrackEvent && window.cvTrackEvent('hero_portfolio_click')">Portfolio premium</a>
+          </div>
+        </div>
+        <aside class="info-panel">
+          <div>
+            <p class="eyebrow">Contacto</p>
+            <h2>Perfil extendido para recruiters e IA.</h2>
+            <div class="meta-list">
+              <a href={`mailto:${profile.email}`} data-umami-event="contact_email_click" onclick="window.cvTrackEvent && window.cvTrackEvent('contact_email_click')"><span class="meta-label">Email</span><span>{profile.email}</span></a>
+              <a href={`tel:${profile.phone.replaceAll(' ', '')}`} data-umami-event="contact_phone_click" onclick="window.cvTrackEvent && window.cvTrackEvent('contact_phone_click')"><span class="meta-label">Tel</span><span>{profile.phone}</span></a>
+              <a href={profile.linkedin} target="_blank" rel="noreferrer" data-umami-event="contact_linkedin_click" onclick="window.cvTrackEvent && window.cvTrackEvent('contact_linkedin_click')"><span class="meta-label">LinkedIn</span><span>cristian-tortoza</span></a>
+              <a href={profile.github} target="_blank" rel="noreferrer" data-umami-event="contact_github_click" onclick="window.cvTrackEvent && window.cvTrackEvent('contact_github_click')"><span class="meta-label">GitHub</span><span>cristiantortoza00</span></a>
+              <a href={profile.cvUrl} data-umami-event="contact_cv_url_click" onclick="window.cvTrackEvent && window.cvTrackEvent('contact_cv_url_click')"><span class="meta-label">CV URL</span><span>cv.cristiantortoza.com</span></a>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </header>
+
+    <section id="contexto">
+      <div class="container">
+        <SectionHeading number="01" title="Contexto técnico ampliado" copy="Esta página existe para explicar con más profundidad lo que un CV de una página no puede contener: decisiones técnicas, arquitectura, responsabilidades, productos reales y casos seleccionados." />
+        <div class="grid-3">
+          {profileNotes.map((note, index) => (
+            <article class={`card ${index === 1 ? 'invert' : ''}`}>
+              <p class="eyebrow">Nota {index + 1}</p>
+              <p>{note}</p>
+            </article>
+          ))}
+        </div>
+        <div class="card" style="margin-top: 18px;">
+          <p class="eyebrow">Portfolio visual</p>
+          <h3>Versión premium de perfil técnico</h3>
+          <p>Esta página prioriza claridad, profundidad y lectura estructurada. Para una presentación más visual, con UX/UI premium, 3D e interacción avanzada, visitá mi portfolio oficial.</p>
+          <div class="actions"><a class="button primary" href={profile.portfolioUrl} target="_blank" rel="noreferrer" data-umami-event="context_portfolio_click" onclick="window.cvTrackEvent && window.cvTrackEvent('context_portfolio_click')">Visitar cristiantortoza.com</a></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="roles">
+      <div class="container">
+        <SectionHeading number="02" title="Puestos objetivo" copy="Perfil preparado para búsquedas full-time donde se valore ejecución end-to-end, criterio de producto, autonomía técnica y capacidad de construir sistemas completos." />
+        <div class="grid-3">
+          {profile.targetRoles.map((role) => (
+            <article class="card"><h3>{role}</h3><p>Encaje por experiencia en productos reales, frontend moderno, backend modular, integraciones, datos, realtime y UX/UI.</p></article>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <section id="experiencia">
+      <div class="container">
+        <SectionHeading number="03" title="Experiencia principal" copy="Proyectos y experiencias priorizadas por relevancia técnica, producto, arquitectura y claridad para reclutamiento." />
+        <div class="timeline">
+          {mainProjects.map((project) => <ExperienceCard project={project} bullets={bulletsBySlug[project.slug] ?? []} />)}
+        </div>
+      </div>
+    </section>
+
+    <section id="proyectos">
+      <div class="container">
+        <SectionHeading number="04" title="Casos de estudio" copy="Cada caso profundiza stack, responsabilidades, decisiones técnicas y evidencia. Los proyectos sin acceso público pueden demostrarse con código, screenshots o levantados en local cuando corresponda." />
+        <div class="grid-2">
+          {projects.map((project) => <ProjectCard project={project} />)}
+        </div>
+      </div>
+    </section>
+
+    <section id="selected">
+      <div class="container">
+        <SectionHeading number="05" title="Product & Engineering Labs" copy="NesDuel, Nes Consulting y Nesbytes se presentan como evidencia técnica seleccionada: producto real-time mobile, automatización con integraciones y frontend premium con 3D." />
+        <div class="grid-3">
+          {selectedProjects.map((project) => <ProjectCard project={project} compact />)}
+        </div>
+      </div>
+    </section>
+
+    <section id="skills">
+      <div class="container">
+        <SectionHeading number="06" title="Stack técnico" copy="Stack organizado por uso real en proyectos: no solo tecnologías conocidas, sino herramientas aplicadas en productos, paneles, integraciones, realtime, mobile, SEO y UI avanzada." />
+        <SkillsMatrix />
+      </div>
+    </section>
+
+    <section id="educacion">
+      <div class="container">
+        <SectionHeading number="07" title="Educación" />
+        <div class="grid-2">
+          {profile.education.map((item) => (
+            <article class="card">
+              <p class="eyebrow">{item.period}</p>
+              <h3>{item.institution}</h3>
+              <p>{item.program}</p>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="container">
+        <AISummary />
+      </div>
+    </section>
+
+    <section id="contacto">
+      <div class="container">
+        <SectionHeading number="08" title="Contacto y verificación" copy="Puedo ampliar cualquier caso en entrevista, mostrar código cuando el repo sea privado, levantar demos locales y explicar decisiones técnicas de arquitectura, producto y UX/UI." />
+        <div class="grid-2">
+          <article class="card">
+            <h3>Contacto directo</h3>
+            <div class="meta-list">
+              <a href={`mailto:${profile.email}`} data-umami-event="contact_email_click" onclick="window.cvTrackEvent && window.cvTrackEvent('contact_email_click')"><span class="meta-label">Email</span><span>{profile.email}</span></a>
+              <a href={`tel:${profile.phone.replaceAll(' ', '')}`} data-umami-event="footer_phone_click" onclick="window.cvTrackEvent && window.cvTrackEvent('footer_phone_click')"><span class="meta-label">Teléfono</span><span>{profile.phone}</span></a>
+              <a href={profile.linkedin} target="_blank" rel="noreferrer" data-umami-event="footer_linkedin_click" onclick="window.cvTrackEvent && window.cvTrackEvent('footer_linkedin_click')"><span class="meta-label">LinkedIn</span><span>Perfil profesional</span></a>
+            </div>
+          </article>
+          <article class="card invert">
+            <h3>Portfolio premium</h3>
+            <p>Para ver una versión más visual de mi perfil técnico, con estética premium, UI/UX avanzada, interacciones y 3D, visitá mi portfolio oficial.</p>
+            <div class="actions"><a class="button" href={profile.portfolioUrl} target="_blank" rel="noreferrer" data-umami-event="footer_portfolio_click" onclick="window.cvTrackEvent && window.cvTrackEvent('footer_portfolio_click')">cristiantortoza.com</a></div>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+</CVLayout>

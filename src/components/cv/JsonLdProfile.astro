@@ -1,0 +1,43 @@
+---
+import { profile } from "@data/profile";
+import { projects } from "@data/projects";
+import { skillGroups } from "@data/skills";
+const knowsAbout = Array.from(new Set(skillGroups.flatMap((group) => group.items)));
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@type": "ProfilePage",
+  "name": `${profile.name} — Technical Profile`,
+  "url": profile.cvUrl,
+  "inLanguage": "es-AR",
+  "description": profile.summary,
+  "mainEntity": {
+    "@type": "Person",
+    "name": profile.name,
+    "jobTitle": profile.title,
+    "description": profile.positioning,
+    "email": profile.email,
+    "telephone": profile.phone,
+    "address": {
+      "@type": "PostalAddress",
+      "addressLocality": "Buenos Aires",
+      "addressCountry": "AR"
+    },
+    "url": profile.cvUrl,
+    "sameAs": [profile.linkedin, profile.github, profile.portfolioUrl],
+    "knowsAbout": knowsAbout,
+    "hasOccupation": {
+      "@type": "Occupation",
+      "name": "Full-Stack Developer",
+      "skills": knowsAbout.join(", ")
+    },
+    "workExample": projects.map((project) => ({
+      "@type": "CreativeWork",
+      "name": project.title,
+      "description": project.short,
+      "url": project.link ?? `${profile.cvUrl}/cases/${project.slug}`,
+      "keywords": project.stack.join(", ")
+    }))
+  }
+};
+---
+<script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />

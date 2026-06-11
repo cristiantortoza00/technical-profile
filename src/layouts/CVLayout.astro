@@ -1,0 +1,37 @@
+---
+import Header from "@components/cv/Header.astro";
+import Footer from "@components/cv/Footer.astro";
+import JsonLdProfile from "@components/cv/JsonLdProfile.astro";
+import Analytics from "@components/cv/Analytics.astro";
+import "@styles/global.css";
+interface Props { title?: string; description?: string; }
+const {
+  title = "Cristian Tortoza — Full-Stack Developer Technical Profile",
+  description = "Perfil técnico extendido para reclutadores y lectura asistida por IA/ATS."
+} = Astro.props;
+const canonicalUrl = new URL(Astro.url.pathname, "https://cv.cristiantortoza.com").href;
+---
+<!doctype html>
+<html lang="es-AR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta name="robots" content="index, follow" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content="profile" />
+    <meta property="og:url" content={canonicalUrl} />
+    <link rel="canonical" href={canonicalUrl} />
+    <JsonLdProfile />
+    <Analytics />
+  </head>
+  <body>
+    <div class="site-shell">
+      <Header />
+      <slot />
+      <Footer />
+    </div>
+  </body>
+</html>

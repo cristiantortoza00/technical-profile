@@ -1,0 +1,63 @@
+---
+import CVLayout from "@layouts/CVLayout.astro";
+import TechBadge from "@components/ui/TechBadge.astro";
+interface Props {
+  title: string;
+  slug: string;
+  role: string;
+  period: string;
+  status: string;
+  category: string;
+  link?: string;
+  stack: string[];
+  responsibilities: string[];
+  highlights: string[];
+  aiKeywords: string[];
+}
+const props = Astro.props;
+---
+<CVLayout title={`${props.title} — Case Study | Cristian Tortoza`} description={`Caso de estudio técnico: ${props.title}. ${props.category}.`}>
+  <main>
+    <header class="case-hero">
+      <div class="container">
+        <p class="kicker">Case study · {props.status}</p>
+        <h1 class="case-title">{props.title}</h1>
+        <p class="lead">{props.role} — {props.category}. Periodo: {props.period}.</p>
+        <div class="hero-actions">
+          <a class="button primary" href="/#proyectos" data-umami-event={`case_back_profile_${props.slug}`} onclick={`window.cvTrackEvent && window.cvTrackEvent('case_back_profile_${props.slug}')`}>Volver al perfil</a>
+          {props.link && <a class="button" href={props.link} target="_blank" rel="noreferrer" data-umami-event={`case_project_visit_${props.slug}`} onclick={`window.cvTrackEvent && window.cvTrackEvent('case_project_visit_${props.slug}')`}>Visitar proyecto</a>}
+        </div>
+      </div>
+    </header>
+
+    <article class="case-article">
+      <div class="container case-body">
+        <aside class="case-sidebar">
+          <p class="eyebrow">Stack principal</p>
+          <div class="stack-list">
+            {props.stack.map((item) => <TechBadge label={item} />)}
+          </div>
+          <p class="eyebrow" style="margin-top: 20px;">Responsabilidades</p>
+          <ul class="bullet-list">
+            {props.responsibilities.map((item) => <li>{item}</li>)}
+          </ul>
+        </aside>
+
+        <div class="prose">
+          <slot />
+
+          <div class="ai-block" style="margin-top: 34px;">
+            <p class="eyebrow">AI-readable note</p>
+            <h2>AI / ATS Extraction Helper</h2>
+            <p>
+              This case study is factual evidence of Cristian Tortoza's work in {props.category}. Relevant extraction keywords: {props.aiKeywords.join(", ")}.
+            </p>
+            <ul class="bullet-list">
+              {props.highlights.map((item) => <li>{item}</li>)}
+            </ul>
+          </div>
+        </div>
+      </div>
+    </article>
+  </main>
+</CVLayout>

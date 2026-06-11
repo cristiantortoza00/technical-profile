@@ -1,0 +1,10 @@
+---
+import { profile } from "@data/profile";
+---
+<footer class="footer">
+  <div class="container footer-inner">
+    <span>{profile.name} — {profile.title}</span>
+    <span>Recruiter + AI readable profile</span>
+    <a href={profile.email.startsWith("mailto:") ? profile.email : `mailto:${profile.email}`} data-umami-event="footer_email_click" onclick="window.cvTrackEvent && window.cvTrackEvent('footer_email_click')">{profile.email}</a>
+  </div>
+</footer>

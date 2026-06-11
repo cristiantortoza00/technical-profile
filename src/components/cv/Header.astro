@@ -1,0 +1,18 @@
+---
+import { profile } from "@data/profile";
+---
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="/" aria-label="Volver al perfil técnico">
+      <span>{profile.name}</span>
+      <span>Technical profile</span>
+    </a>
+    <nav class="nav" aria-label="Navegación principal">
+      <a href="/#experiencia" data-umami-event="nav_experiencia_click" onclick="window.cvTrackEvent && window.cvTrackEvent('nav_experiencia_click')">Experiencia</a>
+      <a href="/#proyectos" data-umami-event="nav_casos_click" onclick="window.cvTrackEvent && window.cvTrackEvent('nav_casos_click')">Casos</a>
+      <a href="/#skills" data-umami-event="nav_stack_click" onclick="window.cvTrackEvent && window.cvTrackEvent('nav_stack_click')">Stack</a>
+      <a href="/#ai" data-umami-event="nav_ai_summary_click" onclick="window.cvTrackEvent && window.cvTrackEvent('nav_ai_summary_click')">AI Summary</a>
+      <a href={profile.portfolioUrl} data-umami-event="nav_portfolio_click" onclick="window.cvTrackEvent && window.cvTrackEvent('nav_portfolio_click')">Portfolio</a>
+    </nav>
+  </div>
+</header>

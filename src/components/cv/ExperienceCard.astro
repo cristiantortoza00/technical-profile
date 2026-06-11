@@ -1,0 +1,23 @@
+---
+import TechBadge from "@components/ui/TechBadge.astro";
+import type { Project } from "@data/projects";
+interface Props { project: Project; bullets: string[]; }
+const { project, bullets } = Astro.props;
+---
+<article class="experience-card">
+  <aside>
+    <div class="date">{project.period}</div>
+    <p class="eyebrow">{project.status}</p>
+  </aside>
+  <div>
+    <h3>{project.title}</h3>
+    <p><strong>{project.role}</strong> — {project.category}</p>
+    <p>{project.short}</p>
+    <ul class="bullet-list">
+      {bullets.map((bullet) => <li>{bullet}</li>)}
+    </ul>
+    <div class="stack-list">
+      {project.stack.map((item) => <TechBadge label={item} />)}
+    </div>
+  </div>
+</article>

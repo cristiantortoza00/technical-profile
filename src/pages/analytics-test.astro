@@ -1,0 +1,32 @@
+---
+import CVLayout from "@layouts/CVLayout.astro";
+const umamiConfigured = Boolean(import.meta.env.PUBLIC_UMAMI_WEBSITE_ID);
+const clarityConfigured = Boolean(import.meta.env.PUBLIC_CLARITY_PROJECT_ID);
+---
+<CVLayout title="Analytics test — Cristian Tortoza" description="Página interna para validar Umami y Microsoft Clarity.">
+  <main>
+    <section class="hero compact-hero">
+      <div class="container">
+        <p class="kicker">Internal test page</p>
+        <h1 class="case-title">Analytics test</h1>
+        <p class="lead">Página simple para validar que Umami y Microsoft Clarity estén cargando correctamente antes de compartir el perfil.</p>
+        <div class="grid-2" style="margin-top: 24px;">
+          <article class="card">
+            <p class="eyebrow">Umami</p>
+            <h3>{umamiConfigured ? "Configurado" : "Falta PUBLIC_UMAMI_WEBSITE_ID"}</h3>
+            <p>El script se carga en producción o cuando PUBLIC_ANALYTICS_DEV=true.</p>
+          </article>
+          <article class="card">
+            <p class="eyebrow">Clarity</p>
+            <h3>{clarityConfigured ? "Configurado" : "Falta PUBLIC_CLARITY_PROJECT_ID"}</h3>
+            <p>El script se carga en producción o cuando PUBLIC_ANALYTICS_DEV=true.</p>
+          </article>
+        </div>
+        <div class="hero-actions" style="margin-top: 24px;">
+          <button class="button primary" type="button" data-umami-event="analytics_test_button" onclick="window.cvTrackEvent && window.cvTrackEvent('analytics_test_button')">Enviar evento de prueba</button>
+          <a class="button" href="/" data-umami-event="analytics_test_back_home" onclick="window.cvTrackEvent && window.cvTrackEvent('analytics_test_back_home')">Volver al perfil</a>
+        </div>
+      </div>
+    </section>
+  </main>
+</CVLayout>

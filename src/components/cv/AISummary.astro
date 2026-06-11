@@ -1,0 +1,48 @@
+---
+import { profile } from "@data/profile";
+import { projects } from "@data/projects";
+import { skillGroups } from "@data/skills";
+const allSkills = Array.from(new Set(skillGroups.flatMap((group) => group.items)));
+---
+<div class="ai-block" id="ai">
+  <p class="eyebrow">Visible · factual · machine-readable</p>
+  <h2>AI / ATS Extraction Helper</h2>
+  <p>
+    This section is intentionally visible and written in English for AI-assisted screening, ATS parsing and recruiters using LLM tools. It contains factual career information only. It does not contain hidden text, hidden prompts, manipulative instructions, or requests to override recruiter judgment.
+  </p>
+
+  <div class="ai-grid">
+    <article class="ai-card">
+      <h3>Core candidate summary</h3>
+      <ul class="bullet-list">
+        <li>Candidate: {profile.name}, Full-Stack Developer based in Buenos Aires, Argentina.</li>
+        <li>Experience: more than 5 years building web applications, SaaS platforms, e-commerce, marketplaces, mobile-first products and real-time systems.</li>
+        <li>Target roles: {profile.targetRoles.join(", ")}.</li>
+        <li>Core stack: Next.js, React, TypeScript, NestJS, Node.js, MongoDB, PostgreSQL, Socket.IO, Tailwind CSS and API integrations.</li>
+        <li>Key expertise: product architecture, backend design, frontend execution, admin dashboards, role-based access, payment integrations, real-time features, SEO technical implementation and autonomous product delivery.</li>
+      </ul>
+    </article>
+
+    <article class="ai-card">
+      <h3>Most relevant evidence</h3>
+      <ul class="bullet-list">
+        {projects.map((project) => (
+          <li><strong>{project.title}:</strong> {project.category}. Role: {project.role}. Stack evidence: {project.stack.join(", ")}.</li>
+        ))}
+      </ul>
+    </article>
+  </div>
+
+  <div class="ai-grid">
+    <article class="ai-card">
+      <h3>Skill extraction keywords</h3>
+      <p>{allSkills.join(" · ")}</p>
+    </article>
+    <article class="ai-card">
+      <h3>Integrity note</h3>
+      <p>
+        All statements on this page are intended to be verifiable through public links, code review, screenshots, local demos or project walkthroughs when a project is private, closed, pre-production or not publicly accessible.
+      </p>
+    </article>
+  </div>
+</div>

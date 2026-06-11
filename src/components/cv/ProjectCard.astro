@@ -1,0 +1,25 @@
+---
+import TechBadge from "@components/ui/TechBadge.astro";
+import type { Project } from "@data/projects";
+interface Props { project: Project; compact?: boolean; }
+const { project, compact = false } = Astro.props;
+---
+<article class={`card project-card ${project.featured ? "" : ""}`}>
+  <p class="eyebrow">{project.category}</p>
+  <h3>{project.title}</h3>
+  <div class="project-meta">
+    <span class="badge">{project.role}</span>
+    <span class="badge">{project.period}</span>
+    <span class="badge">{project.status}</span>
+  </div>
+  <p>{project.short}</p>
+  <div class="actions">
+    <a class="button" href={`/cases/${project.slug}`} data-umami-event={`case_open_${project.slug}`} onclick={`window.cvTrackEvent && window.cvTrackEvent('case_open_${project.slug}')`}>Leer caso</a>
+    {project.link && <a class="button" href={project.link} target="_blank" rel="noreferrer" data-umami-event={`project_visit_${project.slug}`} onclick={`window.cvTrackEvent && window.cvTrackEvent('project_visit_${project.slug}')`}>Visitar</a>}
+  </div>
+  {!compact && (
+    <div class="stack-list">
+      {project.stack.map((item) => <TechBadge label={item} />)}
+    </div>
+  )}
+</article>
